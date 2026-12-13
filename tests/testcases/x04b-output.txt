@@ -1,0 +1,16 @@
+FB-1
+Process    |  A  |  B  |  C  |  D  |
+Arrival    |  0  |  2  |  3  | 12  |
+Service    |  7  |  3  |  5  |  4  | Mean|
+Finish     | 19  |  9  | 18  | 16  |-----|
+Turnaround | 19  |  7  | 15  |  4  |11.25|
+NormTurn   | 2.71| 2.33| 3.00| 1.00| 2.26|
+
+FB-2i
+Process    |  A  |  B  |  C  |  D  |
+Arrival    |  0  |  2  |  3  | 12  |
+Service    |  7  |  3  |  5  |  4  | Mean|
+Finish     | 13  |  8  | 18  | 19  |-----|
+Turnaround | 13  |  6  | 15  |  7  |10.25|
+NormTurn   | 1.86| 2.00| 3.00| 1.75| 2.15|
+
