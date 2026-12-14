@@ -1,26 +1,28 @@
+//this file is created by marwan , it helps in printing one schadualing policy statistics in a tabular format
+
 #include <cstdio>
 #include "common.h"
 
 void printStats(const std::string& policyName, const std::vector<Process>& procs,const Timeline& tl) 
 {
-    std::printf("%s\n", policyName.c_str());
+    std::printf("%s\n", policyName.c_str()); // policy name
 
-    std::printf("%-11s|", "Process");
+    std::printf("%-11s|", "Process"); // process name
     for (const Process& p : procs)
         std::printf("  %c  |", p.name);
     std::printf("\n");
 
-    std::printf("%-11s|", "Arrival");
+    std::printf("%-11s|", "Arrival"); // arrival time
     for (const Process& p : procs)
         std::printf("%3d  |", p.arrival);
     std::printf("\n");
 
-    std::printf("%-11s|", "Service");
+    std::printf("%-11s|", "Service"); // servide time
     for (const Process& p : procs)
         std::printf("%3d  |", p.service);
     std::printf(" Mean|\n");
 
-    std::printf("%-11s|", "Finish");
+    std::printf("%-11s|", "Finish"); // finish time
     for (const Process& p : procs)
         std::printf("%3d  |", finishTime(p, tl));
     std::printf("-----|\n");
@@ -34,7 +36,7 @@ void printStats(const std::string& policyName, const std::vector<Process>& procs
 
     for (const Process& p : procs) 
     {
-        const int turnaround = finishTime(p, tl) - p.arrival;
+        const int turnaround = finishTime(p, tl) - p.arrival; // gaurd against division by zero for normTurn calculation
         const double normTurn = p.service != 0 ? static_cast<double>(turnaround) / p.service : 0.0;
         turnarounds.push_back(turnaround);
         normTurns.push_back(normTurn);
